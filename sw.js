@@ -1,6 +1,6 @@
 // Poche — garde l'app sur le téléphone pour qu'elle s'ouvre même sans réseau.
 // Changer CACHE à chaque nouvelle version publiée.
-const CACHE = 'poche-v4';
+const CACHE = 'poche-v5';
 const FILES = [
   './', './index.html', './style.css', './app.js', './manifest.webmanifest',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'

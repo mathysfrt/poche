@@ -40,6 +40,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -71,6 +72,20 @@ button { cursor: pointer; }
 }
 .round svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .round.primary { background: var(--accent); color: var(--accent-ink); }
+.round.sm { width: 38px; height: 38px; background: var(--surface); }
+.round.sm svg { width: 20px; height: 20px; }
+
+/* Navigation entre les mois */
+.month-block { min-width: 0; }
+.monthnav { display: flex; align-items: center; gap: 6px; }
+.monthnav h1, .monthnav .mt { margin: 0; min-width: 0; }
+.month-title { border: 0; background: none; padding: 4px 6px; border-radius: 10px; font: inherit; color: inherit; letter-spacing: inherit; text-align: left; }
+.monthnav.big h1 { font-size: 25px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 750; }
+.monthnav .mt { font-size: 17px; font-weight: 700; }
+.monthbar { margin-bottom: 8px; }
+.month-back { display: block; padding: 4px 0 0 44px; font-size: 14px; }
+.monthbar .month-block { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.monthbar .month-back { padding: 0; }
 
 /* Le bloc du solde : l'élément fort de l'app */
 .hero {
@@ -85,6 +100,9 @@ button { cursor: pointer; }
 .hero-end span { font-size: 15px; opacity: .85; }
 .hero-end strong { font-size: 22px; font-weight: 720; letter-spacing: -0.02em; white-space: nowrap; }
 .hero-note { margin: 6px 0 0; font-size: 13.5px; opacity: .8; }
+.hero-link { display: block; margin: 12px 0 0; padding: 6px 0; border: 0; background: none; color: var(--hero-ink); opacity: .85; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.quick { margin-top: 12px; }
+.quick svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 
 /* La règle du mois : les jours, aujourd'hui, et ce qui tombe quand */
 .track { position: relative; height: 58px; margin: 0 6px; }
@@ -269,6 +287,36 @@ button { cursor: pointer; }
   border: 1.5px solid var(--line); background: var(--surface-2); font-weight: 600; font-size: 15px;
 }
 .neg-toggle[aria-pressed="true"] { background: var(--danger); border-color: var(--danger); color: #fff; }
+.field select {
+  width: 100%; height: 52px; padding: 0 12px; border-radius: var(--radius-s);
+  border: 1.5px solid var(--line); background: var(--surface-2); font-size: 17px;
+}
+.field input[type=date] { min-width: 0; }
+.check { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 14px; cursor: pointer; }
+.check input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--accent); flex: none; }
+.check span { font-weight: 600; }
+.check small { display: block; font-weight: 400; color: var(--muted); font-size: 13.5px; }
+.seg { display: flex; background: var(--surface-2); border-radius: var(--radius-s); padding: 3px; margin-bottom: 14px; }
+.seg label { flex: 1; position: relative; }
+.seg input { position: absolute; opacity: 0; }
+.seg span { display: block; text-align: center; padding: 10px 6px; border-radius: 10px; font-weight: 600; font-size: 15px; }
+.seg input:checked + span { background: var(--sheet); box-shadow: 0 1px 4px rgba(0, 0, 0, .14); }
+.seg input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 1px; }
+.emojis { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.emojis label { position: relative; }
+.emojis input { position: absolute; opacity: 0; }
+.emojis span { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 8px; border-radius: 12px; background: var(--surface-2); font-size: 22px; border: 2px solid transparent; }
+.emojis span.none { font-size: 14px; font-weight: 600; color: var(--muted); }
+.emojis input:checked + span { border-color: var(--accent); }
+.emojis input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mlist { list-style: none; margin: 0 0 8px; padding: 0; }
+.mrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 14px 4px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
+.mlist li:first-child .mrow { border-top: 0; }
+.mrow small { display: block; color: var(--muted); font-size: 13px; }
+.mrow.current strong { color: var(--accent); }
+.mamt { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.mamt i { font-style: normal; }
+.empty .small { font-size: 14px; margin: 14px 0 4px; }
 .err { color: var(--danger); font-size: 14.5px; margin: -4px 0 12px; }
 
 .swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
@@ -285,7 +333,7 @@ button { cursor: pointer; }
 
 .mini-list { list-style: none; padding: 0; margin: 0; }
 .mini-list li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
-.mini-list .grow { flex: 1; min-width: 0; }
+.mini-list .grow { flex: 1; min-width: 0; border: 0; background: none; text-align: left; padding: 0; }
 .mini-list small { display: block; color: var(--muted); font-size: 13px; }
 .x { width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 22px; line-height: 1; }
 
